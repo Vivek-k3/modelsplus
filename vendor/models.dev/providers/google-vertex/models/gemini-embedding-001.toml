@@ -1,22 +1,21 @@
-name = "Gemini Embedding 001"
-family = "gemini"
-release_date = "2025-05-20"
-last_updated = "2025-05-20"
-attachment = false
-reasoning = false
-temperature = false
-knowledge = "2025-05"
-tool_call = false
-open_weights = false
+# API: POST .../publishers/google/models/gemini-embedding-001:predict; Vertex has no OpenAI-shaped embeddings route.
+#   https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/text-embeddings-api
+# Batch: Vertex batch embeddings serve this model (Preview, regional only: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/batch-prediction-genai-embeddings) and bill input at $0.00012 per 1,000 tokens against $0.00015 online, an 80% factor: https://cloud.google.com/model-garden/pricing (accessed 2026-12-01).
+schema = 2
+base_model = "google/gemini-embedding-001"
 
-[cost]
-input = 0.15
-output = 0.00
+[capabilities]
+batch = true
 
-[limit]
-context = 2_048
-output = 3_072
+[api.predict]
+sdk = { opencodeai = "@opencode/ai/providers/google-vertex/embeddings" }
 
-[modalities]
-input = ["text"]
-output = ["text"]
+[cost.text.input]
+price = 0.15
+
+[cost.text.output]
+price = 0
+
+[[cost.multipliers]]
+when = { batch = { equals = true } }
+factor = { text = 0.8 }
