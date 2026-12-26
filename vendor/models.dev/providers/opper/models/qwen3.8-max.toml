@@ -1,0 +1,30 @@
+# Pool metadata: https://api.opper.ai/v3/models?limit=0&type=llm (2026-12-21).
+# Effort: top-level reasoning_effort on POST /v3/compat/chat/completions.
+# Both pooled members (alibaba:global/qwen3.8-max and digitalocean/qwen3.8-max)
+# report params.reasoning.supported = ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
+# with wire = "reasoning_effort".
+# No default is set: alibaba:global/qwen3.8-max lists default "xhigh" while
+# digitalocean/qwen3.8-max leaves default unset.
+schema = 2
+base_model = "alibaba/qwen3.8-max"
+
+[modalities]
+input = ["text", "image/bmp", "image/jpeg", "image/png", "image/tiff", "image/webp", "image/heic"]
+output = ["text"]
+
+[capabilities]
+reasoning = { supported = true, effort = ["none", "minimal", "low", "medium", "high", "xhigh", "max"] }
+structured_output = true
+
+[limit]
+context = 983_616
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 2
+cache = { read = 0.25 }
+
+[cost.text.output]
+price = 6

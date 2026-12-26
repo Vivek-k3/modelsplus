@@ -1,0 +1,24 @@
+# Image prices & Data zone (Azure Retail Prices API, Azure OpenAI Media product, eastus2 & swedencentral, accessed 2026-12-21): global meters "gpt img 1.5 in/out ... gl" match $5/$1.25/$10 text and $8/$2/$32 image per 1M; US and EU DZ meters "gpt img 1.5 ... DZ" are 5.5 / 1.375 / 11 text and 8.8 / 2.2 / 35.2 image per 1M (1.1x global); no APAC DZ meters: https://prices.azure.com/api/retail/prices?$filter=productName eq 'Azure OpenAI Media'
+schema = 2
+base_model = "openai/gpt-image-1.5"
+
+[api.images]
+sdk = { opencodeai = "@opencode/ai/providers/azure/images" }
+
+[cost.text.input]
+price = 5
+cache = { read = 1.25 }
+
+[cost.text.output]
+price = 10
+
+[cost.image.input]
+price = 8
+cache = { read = 2 }
+
+[cost.image.output]
+price = 32
+
+[[cost.multipliers]]
+when = { region = { in = ["us", "eu"] } }
+factor = 1.1

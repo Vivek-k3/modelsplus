@@ -1,0 +1,42 @@
+# Sources (accessed 2026-12-19):
+# - Model card, limits (1M context, 999,990 max output), capabilities, Deprecated status:
+#   https://docs.abliteration.ai/models
+#   https://docs.abliteration.ai/faq
+# - Reasoning effort ladder and per-endpoint request fields:
+#   https://docs.abliteration.ai/capabilities/thinking
+# - Pricing ($3 per 1M input, $0.30 per 1M cached input read, $5 per 1M output):
+#   https://docs.abliteration.ai/pricing
+# - Automatic prompt caching (cache creation billed at standard input rate, no write premium):
+#   https://docs.abliteration.ai/capabilities/prompt-caching
+# - Launch announcement (GLM-5.2 base, fine-tuning, benchmarks):
+#   https://abliteration.ai/blog/introducing-abliterated-model-large
+# Marked Deprecated in docs (2026-12-19) while still available for existing integrations.
+# Three reasoning modes: none (off), high (default), max. Off is effort=none, so
+# there is no separate toggle option. Other ladder values are accepted aliases:
+# minimal..high -> high, xhigh -> max.
+# effort: API: {"reasoning_effort": "<value>"} on /v1/chat/completions
+# Derivative weights are not published by Abliteration, so open_weights = false.
+schema = 2
+base_model = "zhipuai/glm-5.2"
+name = "Abliterated Model Large"
+description = "GLM-5.2 model abliterated and finetuned for cyber, ML red teaming, and agent testing"
+open_weights = false
+release_date = "2026-07-25"
+last_updated = "2026-12-19"
+status = "deprecated"
+
+[capabilities]
+reasoning = { supported = true, effort = ["none", "high", "max"], default = { type = "effort", value = "high" } }
+structured_output = true
+cache = { implicit = true }
+
+[limit]
+input = 1_000_000
+output = 999_990
+
+[cost.text.input]
+price = 3
+cache = { read = 0.3 }
+
+[cost.text.output]
+price = 5
