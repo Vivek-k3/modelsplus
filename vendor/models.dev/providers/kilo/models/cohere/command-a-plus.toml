@@ -1,0 +1,29 @@
+# Reasoning: always on. Kilo's catalog (https://api.kilo.ai/api/gateway/models, accessed 2026-12-28)
+#   still lists `opencode.variants.instant` (`enabled: false, effort: "none"`) and `thinking`
+#   (`enabled: true, effort: "high"`), but its sole upstream is `cohere` (`inference_provider_ids = ["cohere"]`).
+#   Cohere's POST https://api.cohere.com/v2/chat rejects `thinking.type = "disabled"` with HTTP 400
+#   ("thinking must be enabled for this model.") and its compatibility Chat Completions API rejects
+#   `reasoning_effort = "none"` with HTTP 422 ("reasoning_effort 'none' is not supported for this model.",
+#   live 2026-12-27). The Kilo sync overrides the catalog metadata.
+# Mid-conversation (Kilo Chat Completions; https://kilo.ai/docs/gateway/api-reference): effort_updates = false and tools.updates = false:
+# system messages take string content only, with no per-turn effort or tool addition/removal mechanism.
+# system_updates unset: Kilo routes each request to Vercel AI Gateway, OpenRouter or a direct upstream and doesn't document where a mid-conversation system message ends up.
+schema = 2
+base_model = "cohere/command-a-plus-05-2026"
+name = "Cohere: Command A+"
+description = "Command A+ is Cohere's flagship model for enterprise agentic workflows. It accepts text and image inputs with a 192K context window, supports native tool calling with strict tool schemas, structured..."
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = true }
+structured_output = true
+
+[limit]
+context = 192_000
+
+[cost.text.input]
+price = 0.3
+cache = { read = 0.15 }
+
+[cost.text.output]
+price = 1.5

@@ -6,7 +6,11 @@
 import "sst"
 declare module "sst" {
   export interface Resource {
-    "PosthogToken": {
+    "LakeEndpoint": {
+      "type": "sst.sst.Secret"
+      "value": string
+    }
+    "LakeToken": {
       "type": "sst.sst.Secret"
       "value": string
     }

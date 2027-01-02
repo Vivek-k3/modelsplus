@@ -1,24 +1,29 @@
-# https://deepinfra.com/openai/gpt-oss-20b
+# Lab identity: https://deepinfra.com/openai/gpt-oss-20b (Hugging Face repo openai/gpt-oss-20b)
+# Mid-conversation: system_updates left out, as on this host's openai/gpt-oss-120b, where a system message after the assistant turn
+#   was obeyed but the cached prefix was lost (live 2026-12-15 via OpenRouter pinned to Deep Infra). This ID is not probed: the DeepInfra key and the OpenRouter key (used for Deep Infra-pinned probes before) had no balance on 2026-12-18.
+# Output limit: inherits lab 131,072, matching max_output_tokens = 131072 on https://api.deepinfra.com/models/openai/gpt-oss-20b (checked 2026-12-20).
+schema = 2
+base_model = "openai/gpt-oss-20b"
+description = "Open-weight GPT model for self-hosted reasoning and instruction-following workloads"
 
-name = "GPT OSS 20B"
-family = "gpt-oss"
-release_date = "2025-08-05"
-last_updated = "2025-08-05"
-attachment = false
-reasoning = true
-temperature = true
-tool_call = true
-open_weights = true
+[capabilities]
+reasoning = { supported = true, effort = ["low", "medium", "high"] }
+structured_output = true
+service_tier = ["flex", "priority"]
+cache = { implicit = true }
+prompt_cache_key = true
 
-[cost]
-input = 0.03
-output = 0.14
+[cost.text.input]
+price = 0.03
+cache = { read = 0.015 }
 
-[limit]
-context = 131_072
-# https://deepinfra.com/docs/advanced/max_tokens_limit
-output = 16_384	
+[cost.text.output]
+price = 0.14
 
-[modalities]
-input = ["text"]
-output = ["text"]
+[[cost.multipliers]]
+when = { service_tier = { equals = "priority" } }
+factor = 1.5
+
+[[cost.multipliers]]
+when = { service_tier = { equals = "flex" } }
+factor = 0.8

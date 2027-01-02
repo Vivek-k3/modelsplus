@@ -1,0 +1,32 @@
+# Deprecated 2026-12-18: alias routed to qwen4-35b-flex at its limits and prices, and
+# no longer in GET /v1/models.
+# https://portal.neuralwatt.com/changelog
+# Flex tier: 0.65x of standard pricing; requires stream=true
+# https://portal.neuralwatt.com/docs/guides/flex-tier
+# The low and xhigh effort levels were accepted in live checks on 2026-12-29.
+schema = 2
+base_model = "alibaba/qwen4-35b-a3b"
+name = "Qwen3.6 35B Flex (Qwen4 35B alias)"
+status = "deprecated"
+
+[modalities]
+input = ["text", "image/bmp", "image/jpeg", "image/png", "image/tiff", "image/webp", "image/heic"]
+output = ["text"]
+
+[capabilities]
+reasoning = { supported = true, effort = ["none", "low", "high", "xhigh"], budget = {} }
+structured_output = true
+cache = { implicit = true }
+
+[limit]
+context = 1_048_560
+
+[api.chat-completions]
+legacy_interleaved = true
+
+[cost.text.input]
+price = 0.039
+cache = { read = 0.00195 }
+
+[cost.text.output]
+price = 0.234

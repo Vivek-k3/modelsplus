@@ -1,0 +1,20 @@
+# Toggle: enable_thinking = true|false
+# Effort: reasoning_effort = low|high|xhigh
+# Budget: thinking_budget (integer reasoning tokens)
+schema = 2
+base_model = "alibaba/qwen4-max"
+
+[capabilities]
+reasoning = { supported = true, toggle = true, effort = ["low", "high", "xhigh"], budget = { min = 1, max = 262_144 } }
+structured_output = true
+cache = { implicit = true }
+
+[limit]
+context = 983_616
+
+[cost.text.input]
+price = 1.5
+cache = { read = 0.075 }
+
+[cost.text.output]
+price = 4.5
