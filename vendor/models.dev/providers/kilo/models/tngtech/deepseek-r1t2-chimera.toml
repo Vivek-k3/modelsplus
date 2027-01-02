@@ -1,21 +1,20 @@
+schema = 2
+base_model = "tngtech/deepseek-tng-r1t2-chimera"
 name = "TNG: DeepSeek R1T2 Chimera"
-release_date = "2025-07-08"
-last_updated = "2025-07-08"
-attachment = false
-reasoning = true
-temperature = true
-tool_call = true
-open_weights = true
+description = "DeepSeek-TNG-R1T2-Chimera is the second-generation Chimera model from TNG Tech. It is a 671 B-parameter mixture-of-experts text-generation model assembled from DeepSeek-AI’s R1-0528, R1, and V3-0324 checkpoints with an Assembly-of-Experts merge. The..."
 
-[cost]
-input = 0.25
-output = 0.85
-cache_read = 0.125
+[capabilities]
+tools = { supported = false }
+reasoning = { supported = true, effort = ["high"] }
+structured_output = true
 
 [limit]
-context = 163840
-output = 163840
+context = 131_072
+output = 32_768
 
-[modalities]
-input = ["text"]
-output = ["text"]
+[cost.text.input]
+price = 1
+cache = { read = 0.02 }
+
+[cost.text.output]
+price = 2.625

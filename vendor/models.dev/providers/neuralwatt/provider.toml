@@ -1,0 +1,20 @@
+name = "Neuralwatt"
+env = ["NEURALWATT_API_KEY"]
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+# Raw HTTP is POST `/v1/chat/completions`. Many reasoning models accept top-level
+# `thinking_token_budget`; support depends on the serving build. Native
+# toggles use `chat_template_kwargs.enable_thinking = true|false`; GLM-5.2 also
+# accepts `reasoning_effort`, with the model-specific normalization documented.
+# Flex tier uses either a `-flex` model ID or `service_tier = "flex"` and
+# requires `stream = true`; non-streaming requests fall through to the standard
+# tier. The flex-tier guide states a 0.65 pricing multiplier (35% off), applied
+# to token billing and energy billing alike (accessed 2026-08-27).
+# The reasoning trace comes back on a `reasoning` field, streaming and
+# non-streaming alike, except on Kimi K3.1 Pro (and `nw-large`), which use
+# `reasoning_content` (live check 2026-12-30).
+# https://portal.neuralwatt.com/docs/api/chat-completions (accessed 2026-06-25)
+# https://portal.neuralwatt.com/docs/guides/flex-tier (accessed 2026-08-27)
+# https://portal.neuralwatt.com/docs/energy-methodology (accessed 2026-06-28)
+api = "https://api.neuralwatt.com/v1"
+doc = "https://portal.neuralwatt.com/docs"
